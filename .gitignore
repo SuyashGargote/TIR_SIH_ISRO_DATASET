@@ -1,0 +1,4 @@
+*.png
+/split_dataset
+*.pth
+_pycache__
