@@ -3,6 +3,62 @@
 ## Project Overview
 This project focuses on analyzing satellite images to detect Thermal Infrared (TIR) signatures. It includes machine learning models for image processing and a Streamlit-based web interface for interactive visualization and analysis.
 
+## Dataset
+- **Source**: [ISRO SIH Dataset](https://www.sac.gov.in/files/sih/ps-03-data.pdf)
+- **Type**: Satellite Imagery (Optical RGB + Thermal Infrared)
+- **Format**: GeoTIFF (.tif) for raw data
+- **Contents**: High-resolution optical and thermal infrared satellite images
+
+### Dataset Splitting
+We provide a script to preprocess and split the dataset into training, validation, and test sets. The script performs the following operations:
+
+1. **Input**: Raw GeoTIFF files from the dataset
+2. **Processing**:
+   - Normalizes image bands
+   - Creates low-resolution thermal images (for super-resolution tasks)
+   - Splits data into train/validation/test sets (70%/15%/15%)
+   - Saves processed images in appropriate directories
+
+#### Running the Splitting Script
+
+1. **Prerequisites**:
+   - Install required packages: `pip install rasterio opencv-python scikit-learn`
+   - Download the dataset and update the `DATA_DIR` in `split_code/split.py`
+
+2. **Directory Structure**:
+   ```
+   isro_dataset/
+   └── ssl4eo_l_oli_tirs_toa_benchmark/
+       ├── *.tif (raw GeoTIFF files)
+   ```
+
+3. **Run the script**:
+   ```bash
+   cd split_code
+   python split.py
+   ```
+
+4. **Output Structure**:
+   ```
+   processed_dataset_final/
+   ├── train/
+   │   ├── Optical_RGB/
+   │   ├── GT_thermal/
+   │   └── LR_thermal/
+   ├── val/
+   │   ├── Optical_RGB/
+   │   ├── GT_thermal/
+   │   └── LR_thermal/
+   └── test/
+       ├── Optical_RGB/
+       ├── GT_thermal/
+       └── LR_thermal/
+   ```
+
+5. **Customization**:
+   - Modify `SR_SCALE` in `split.py` to change the super-resolution scale factor
+   - Adjust the train/val/test split ratio in the script if needed
+
 ## Project Structure
 ```
 .
